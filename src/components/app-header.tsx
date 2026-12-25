@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { IconCoin } from "@/components/icons";
+import { useLang } from "@/components/lang-provider";
+import { t } from "@/lib/i18n";
 
 type WalletResponse = {
   authenticated: boolean;
@@ -11,6 +13,7 @@ type WalletResponse = {
 
 /** Logo + live coin pill (fetches /api/wallet on the client). */
 export function AppHeader({ transparent = false }: { transparent?: boolean }) {
+  const lang = useLang();
   const [coins, setCoins] = useState<number | null>(null);
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
 
@@ -53,7 +56,7 @@ export function AppHeader({ transparent = false }: { transparent?: boolean }) {
       >
         <IconCoin size={15} />
         {signedIn === false ? (
-          <span>로그인</span>
+          <span>{t(lang, "header.login")}</span>
         ) : coins === null ? (
           <span className="opacity-60">···</span>
         ) : (

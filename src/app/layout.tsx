@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { BottomNav } from "@/components/bottom-nav";
+import { LangProvider } from "@/components/lang-provider";
+import { LANG_COOKIE, parseLang } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -57,14 +60,19 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const cookieStore = await cookies();
+  const lang = parseLang(cookieStore.get(LANG_COOKIE)?.value);
+
   return (
-    <html lang="ko">
+    <html lang={lang}>
       <body className="bg-black text-paper antialiased">
-        <div className="relative mx-auto min-h-dvh w-full max-w-shell bg-ink shadow-[0_0_100px_rgba(0,0,0,0.9)]">
-          {children}
-          <BottomNav />
-        </div>
+        <LangProvider lang={lang}>
+          <div className="relative mx-auto min-h-dvh w-full max-w-shell bg-ink shadow-[0_0_100px_rgba(0,0,0,0.9)]">
+            {children}
+            <BottomNav />
+          </div>
+        </LangProvider>
       </body>
     </html>
   );

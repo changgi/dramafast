@@ -27,6 +27,8 @@ import {
   writeAutoUnlock,
   writeSubsOn,
 } from "@/lib/client-store";
+import { useLang } from "@/components/lang-provider";
+import { badgeLabel, t, tierName } from "@/lib/i18n";
 import { editorRanking, type Series } from "@/lib/catalog";
 import { formatDuration, formatNumber, isVipActive } from "@/lib/format";
 import {
@@ -63,6 +65,7 @@ const FALLBACK_WALLET: Wallet = { paidCoins: 0, bonusCoins: 0, vipExpiresAt: nul
 
 export function Player({ series, episodeNumber, access, wallet, signedIn, lockedNumbers }: PlayerProps) {
   const router = useRouter();
+  const lang = useLang();
   const episode = series.episodes.find((e) => e.number === episodeNumber)!;
   const nextEp = series.episodes.find((e) => e.number === episodeNumber + 1) ?? null;
 
@@ -210,7 +213,7 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
       } else if (result.code === "unauthenticated") {
         router.push(`/login?next=${encodeURIComponent(`/play/${series.id}/${episodeNumber}`)}`);
       } else {
-        setPayError("잠금 해제에 실패했어요. 잠시 후 다시 시도해 주세요.");
+        setPayError(t(lang, "paywall.fail"));
       }
     }
   }
@@ -261,7 +264,7 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
 
   function toggleFav() {
     const next = toggleFavorite(series.id);
-    showToast(next ? "컬렉션에 담았어요" : "컬렉션에서 뺐어요");
+    showToast(next ? t(lang, "player.savedOn") : t(lang, "player.savedOff"));
   }
 
   async function startCheckout(kind: ProductKind, seriesId?: string) {
@@ -282,10 +285,10 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
         window.location.href = data.url;
         return;
       }
-      setPayError(data.error?.message ?? "결제 페이지를 열 수 없어요.");
+      setPayError(data.error?.message ?? t(lang, "paywall.checkoutFail"));
       setPayBusy(null);
     } catch {
-      setPayError("네트워크 오류로 결제 페이지를 열 수 없어요.");
+      setPayError(t(lang, "paywall.network"));
       setPayBusy(null);
     }
   }
@@ -318,15 +321,15 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-rose">
               <IconLock size={26} />
             </span>
-            <h1 className="mt-4 text-[22px] font-black">{episodeNumber}화는 잠겨 있어요</h1>
+            <h1 className="mt-4 text-[22px] font-black">{t(lang, "player.lockedTitle", { n: episodeNumber })}</h1>
             <p className="mt-1 text-[13px] text-paper-dim">
-              {series.title} · {episodeNumber}화 {episode.title}
+              {t(lang, "player.lockedSub", { title: series.title, n: episodeNumber, epTitle: episode.title })}
             </p>
             <button type="button" onClick={() => setPaywallOpen(true)} className="btn-rose mt-5 w-56">
-              잠금 해제 옵션 보기
+              {t(lang, "player.lockedCta")}
             </button>
             <Link href={`/series/${series.id}`} className="mt-3 text-[12px] text-paper-muted underline underline-offset-4">
-              작품 정보로 돌아가기
+              {t(lang, "player.backToSeries")}
             </Link>
           </div>
         </div>
@@ -365,11 +368,11 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
         <button
           type="button"
           onClick={() => setExitOpen(true)}
-          aria-label={`${episodeNumber}화 · 뒤로가기`}
+          aria-label={`${t(lang, "player.epShort", { n: episodeNumber })} · back`}
           className="flex items-center gap-0.5 rounded-full bg-black/45 py-1.5 pl-1 pr-3 text-[13px] font-bold backdrop-blur"
         >
           <IconChevronLeft size={18} />
-          {episodeNumber}화
+          {t(lang, "player.epShort", { n: episodeNumber })}
         </button>
         <span className="min-w-0 flex-1 truncate text-center text-[12px] font-medium text-paper-dim">
           {series.title}
@@ -391,7 +394,7 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
           onClick={() => setMuted(false)}
           className="absolute left-1/2 top-[64px] z-20 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/20 bg-black/55 px-3.5 py-1.5 text-[12px] font-bold text-white backdrop-blur"
         >
-          <IconVolumeOff size={14} /> 탭하여 소리 켜기
+          <IconVolumeOff size={14} /> {t(lang, "player.tapForSound")}
         </button>
       )}
 
@@ -417,7 +420,7 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
                   </span>
                 ))}
                 <span className="text-[10.5px] text-paper-muted">
-                  {episodeNumber}화 · {episode.title} · {formatDuration(episode.duration)}
+                  {t(lang, "player.epShort", { n: episodeNumber })} · {episode.title} · {formatDuration(episode.duration)}
                 </span>
               </div>
               <p className="mt-1.5 line-clamp-2 text-[12px] leading-snug text-paper-dim">
@@ -438,7 +441,7 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
                   subsOn ? "bg-white/20 text-white" : "bg-black/45 text-paper-dim"
                 }`}
               >
-                <IconCaptions size={15} /> 자막
+                <IconCaptions size={15} /> {t(lang, "player.subs")}
               </button>
               <button
                 type="button"
@@ -467,7 +470,7 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
                 className="flex items-center gap-1 rounded-full bg-black/55 px-3 py-2 text-[12px] font-bold backdrop-blur"
               >
                 {favorite ? <IconHeartFilled size={15} className="text-rose" /> : <IconHeart size={15} />}
-                컬렉션
+                {t(lang, "player.collection")}
               </button>
               <button
                 type="button"
@@ -475,7 +478,7 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
                 className="flex items-center gap-1 rounded-full bg-black/55 px-3 py-2 text-[12px] font-bold backdrop-blur"
               >
                 <IconList size={15} />
-                에피소드
+                {t(lang, "player.episodes")}
               </button>
             </div>
           </div>
@@ -495,7 +498,7 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
         <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-black/80 px-6 text-center backdrop-blur">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-rose">The End</p>
           <h2 className="mt-2 text-[22px] font-black">{series.title}</h2>
-          <p className="mt-1 text-[13px] text-paper-dim">마지막 화까지 다 봤어요!</p>
+          <p className="mt-1 text-[13px] text-paper-dim">{t(lang, "player.theEnd")}</p>
           <div className="mt-5 flex w-full max-w-[280px] flex-col gap-2">
             <button
               type="button"
@@ -508,10 +511,10 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
               }}
               className="btn-ghost"
             >
-              다시 보기
+              {t(lang, "player.watchAgain")}
             </button>
             <Link href="/" className="btn-rose">
-              다른 드라마 보러 가기
+              {t(lang, "player.moreDramas")}
             </Link>
           </div>
         </div>
@@ -531,7 +534,9 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-[16px] font-black">에피소드 · {series.totalEpisodes}화</h2>
+              <h2 className="text-[16px] font-black">
+                {t(lang, "player.episodesTitle", { n: series.totalEpisodes })}
+              </h2>
               <button type="button" onClick={() => setEpisodeSheetOpen(false)} aria-label="닫기" className="p-1 text-paper-muted">
                 <IconX size={20} />
               </button>
@@ -548,7 +553,7 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
                       className="flex items-center gap-3 py-2.5"
                     >
                       <span className={`w-8 text-center text-[13px] font-extrabold ${isCurrent ? "text-rose" : "text-paper-dim"}`}>
-                        {ep.number}화
+                        {t(lang, "player.epShort", { n: ep.number })}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13px] font-bold">{ep.title}</span>
@@ -556,10 +561,10 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
                       </span>
                       {isLocked ? (
                         <span className="flex items-center gap-1 text-[11px] font-bold text-paper-muted">
-                          <IconLock size={13} /> {series.unlockCost} 코인
+                          <IconLock size={13} /> {formatNumber(series.unlockCost)} {lang === "en" ? "coins" : "코인"}
                         </span>
                       ) : isCurrent ? (
-                        <span className="rounded-full bg-rose/25 px-2 py-0.5 text-[10px] font-bold text-rose-soft">재생 중</span>
+                        <span className="rounded-full bg-rose/25 px-2 py-0.5 text-[10px] font-bold text-rose-soft">{t(lang, "player.playing")}</span>
                       ) : (
                         <IconPlay size={14} className="text-paper-muted" />
                       )}
@@ -580,12 +585,12 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-[19px] font-black">가기 전에 한 편 더?</h2>
+              <h2 className="text-[19px] font-black">{t(lang, "player.exitTitle")}</h2>
               <button type="button" onClick={() => setExitOpen(false)} aria-label="닫기" className="p-1 text-paper-muted">
                 <IconX size={20} />
               </button>
             </div>
-            <p className="mt-1 text-[12px] text-paper-muted">지금 많이 보는 작품이에요</p>
+            <p className="mt-1 text-[12px] text-paper-muted">{t(lang, "player.exitSub")}</p>
             {recommendation && (
               <div className="mt-3 flex gap-3">
                 <div className="relative h-[118px] w-[88px] shrink-0 overflow-hidden rounded-xl bg-ink-700">
@@ -608,10 +613,10 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
             )}
             <div className="mt-4 flex gap-2">
               <button type="button" onClick={() => setExitOpen(false)} className="btn-ghost flex-1">
-                계속 보기
+                {t(lang, "player.keepWatching")}
               </button>
               <Link href={`/play/${recommendation.id}/1`} className="btn-rose flex-1">
-                <IconPlay size={14} /> 지금 재생
+                <IconPlay size={14} /> {t(lang, "player.playNow")}
               </Link>
             </div>
             <button
@@ -619,7 +624,7 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
               onClick={() => router.push(`/series/${series.id}`)}
               className="mt-2 w-full py-2 text-center text-[12px] text-paper-muted underline underline-offset-4"
             >
-              그만 보고 나가기
+              {t(lang, "player.leave")}
             </button>
           </div>
         </div>
@@ -647,13 +652,13 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
                 <div>
                   <h2 className="text-[17px] font-black leading-tight">
                     {!signedIn
-                      ? `${targetEpisode}화는 잠겨 있어요`
+                      ? t(lang, "player.lockedTitle", { n: targetEpisode })
                       : enoughForTarget
-                        ? `${targetEpisode}화는 잠겨 있어요`
-                        : "잔액이 부족합니다. 충전해 주세요"}
+                        ? t(lang, "player.lockedTitle", { n: targetEpisode })
+                        : t(lang, "paywall.insufficient")}
                   </h2>
                   <p className="text-[11.5px] text-paper-muted">
-                    {series.title} · {targetEpisode}화 · 편당 {formatNumber(series.unlockCost)}코인
+                    {t(lang, "paywall.meta", { title: series.title, n: targetEpisode, cost: formatNumber(series.unlockCost) })}
                   </p>
                 </div>
               </div>
@@ -670,10 +675,14 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
             {signedIn ? (
               <div className="mt-3">
                 <div className="flex items-center justify-between rounded-xl bg-white/[0.05] px-3 py-2 text-[12px]">
-                  <span className="text-paper-dim">내 지갑</span>
+                  <span className="text-paper-dim">{t(lang, "paywall.myWallet")}</span>
                   <span className="font-bold">
-                    유료 {formatNumber(walletState.paidCoins)} + 보너스 {formatNumber(walletState.bonusCoins)} = {formatNumber(balanced)} 코인
-                    {vip ? " · VIP ✓" : ""}
+                    {t(lang, "paywall.walletLine", {
+                      paid: formatNumber(walletState.paidCoins),
+                      bonus: formatNumber(walletState.bonusCoins),
+                      total: formatNumber(balanced),
+                    })}
+                    {vip ? t(lang, "paywall.vipOn") : ""}
                   </span>
                 </div>
                 {enoughForTarget ? (
@@ -684,11 +693,11 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
                     className="btn-rose mt-2 w-full"
                   >
                     <IconCoin size={16} />
-                    {unlockBusy ? "잠금 해제 중…" : `코인 ${formatNumber(series.unlockCost)}개로 잠금 해제`}
+                    {unlockBusy ? t(lang, "paywall.unlocking") : t(lang, "paywall.unlock", { n: formatNumber(series.unlockCost) })}
                   </button>
                 ) : (
                   <p className="mt-2 text-center text-[11.5px] text-paper-muted">
-                    아래 충전 상품을 고르면 바로 시청할 수 있어요.
+                    {t(lang, "paywall.topupHint")}
                   </p>
                 )}
               </div>
@@ -698,10 +707,10 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
                   href={`/login?next=${encodeURIComponent(`/play/${series.id}/${episodeNumber}`)}`}
                   className="btn-rose w-full"
                 >
-                  로그인하고 잠금 해제
+                  {t(lang, "paywall.loginUnlock")}
                 </Link>
                 <p className="mt-1.5 text-center text-[11px] text-paper-muted">
-                  게스트는 1~{series.freeEpisodes}화만 무료예요.
+                  {t(lang, "paywall.guestFree", { n: series.freeEpisodes })}
                 </p>
               </div>
             )}
@@ -716,9 +725,9 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
               className="mt-4 flex w-full items-center justify-between gap-2 rounded-2xl border border-rose/45 bg-gradient-to-r from-rose/20 to-rose/[0.06] px-4 py-3 text-left disabled:opacity-60"
             >
               <span className="min-w-0">
-                <span className="block text-[14px] font-black">본작 전편 바로 시청</span>
+                <span className="block text-[14px] font-black">{t(lang, "paywall.seriesPass")}</span>
                 <span className="block text-[11px] text-paper-dim">
-                  잠긴 회차 포함 전 {series.totalEpisodes}화 즉시 열림
+                  {t(lang, "paywall.seriesPassSub", { n: series.totalEpisodes })}
                 </span>
               </span>
               <span className="shrink-0 text-right">
@@ -733,7 +742,9 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
             {/* VIP tiers */}
             <div className="mt-4 flex items-center gap-1.5 text-gold-soft">
               <IconCrown size={14} />
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.16em]">VIP · 모든 드라마 무제한</span>
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.16em]">
+                {t(lang, "paywall.vipHeader")}
+              </span>
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2">
               {VIP_TIERS.map((tier) => (
@@ -745,10 +756,10 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
                   className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-left transition-colors hover:border-gold/40 disabled:opacity-60"
                 >
                   <span className="flex items-center gap-1 text-[12.5px] font-bold">
-                    {tier.name}
+                    {tierName(lang, tier.kind, tier.name)}
                     {tier.badge && (
                       <span className="rounded bg-gold px-1 py-px text-[9px] font-extrabold text-[#241600]">
-                        {tier.badge}
+                        {badgeLabel(lang, tier.badge)}
                       </span>
                     )}
                   </span>
@@ -761,7 +772,7 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
             </div>
 
             {/* coin packs */}
-            <div className="label mt-4">코인 충전</div>
+            <div className="label mt-4">{t(lang, "paywall.coinsHeader")}</div>
             <div className="mt-2 space-y-2">
               {COIN_PACKS.map((pack) => (
                 <button
@@ -773,11 +784,13 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
                 >
                   <span className="min-w-0">
                     <span className="block text-[13px] font-bold">
-                      {formatNumber(pack.paidCoins)}코인 + {formatNumber(pack.bonusCoins)} 보너스{" "}
+                      {lang === "en"
+                        ? `${formatNumber(pack.paidCoins)} Coins + ${formatNumber(pack.bonusCoins)} Bonus`
+                        : `${formatNumber(pack.paidCoins)}코인 + ${formatNumber(pack.bonusCoins)} 보너스`}{" "}
                       <span className="text-gold-soft">(+{pack.bonusPercent}%)</span>
                     </span>
                     <span className="block text-[10.5px] text-paper-muted">
-                      유료 {formatNumber(pack.paidCoins)} + 보너스 {formatNumber(pack.bonusCoins)} 코인
+                      {t(lang, "paywall.coinCount", { paid: formatNumber(pack.paidCoins), bonus: formatNumber(pack.bonusCoins) })}
                     </span>
                   </span>
                   <span className="shrink-0 text-right">
@@ -791,8 +804,8 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
             {/* auto-unlock toggle */}
             <div className="mt-4 flex items-center justify-between rounded-xl bg-white/[0.04] px-3 py-2.5">
               <div>
-                <p className="text-[12.5px] font-semibold">에피소드 자동 잠금 해제</p>
-                <p className="text-[10.5px] text-paper-muted">다음 화가 잠겨 있으면 코인으로 자동으로 열어요</p>
+                <p className="text-[12.5px] font-semibold">{t(lang, "paywall.autoUnlock")}</p>
+                <p className="text-[10.5px] text-paper-muted">{t(lang, "paywall.autoUnlockSub")}</p>
               </div>
               <button
                 type="button"
@@ -812,10 +825,7 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
               </button>
             </div>
 
-            <p className="mt-3 text-[10.5px] leading-relaxed text-paper-muted">
-              결제는 Polar.sh 안전결제로 진행돼요. 가격 표시는 원화(KRW) 기준이며, 실제 청구는 Polar의
-              USD 금액으로 이뤄집니다. 디지털 상품은 지급 후 환불이 제한될 수 있어요.
-            </p>
+            <p className="mt-3 text-[10.5px] leading-relaxed text-paper-muted">{t(lang, "paywall.note")}</p>
           </div>
         </div>
       )}
