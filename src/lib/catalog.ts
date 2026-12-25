@@ -1,0 +1,280 @@
+/**
+ * DramaFast catalogue — the vertical (9:16) short dramas we actually own and
+ * host in /public/videos. The same rows are seeded into Supabase
+ * (drama_series / drama_episodes) by supabase/migrations/0001_drama_init.sql.
+ */
+
+export type SubtitleTrack = {
+  lang: "ko" | "en";
+  label: string;
+  src: string;
+};
+
+export type Episode = {
+  number: number;
+  title: string;
+  /** Seconds, from ffprobe. */
+  duration: number;
+  video: string;
+  subs: SubtitleTrack[];
+};
+
+export type Series = {
+  id: string;
+  title: string;
+  titleEn: string;
+  /** One-line hook shown on the hero carousel. */
+  tagline: string;
+  /** 1–2 line synopsis shown on the editor ranking list. */
+  shortSynopsis: string;
+  synopsis: string;
+  genres: string[];
+  cover: string;
+  poster?: string;
+  totalEpisodes: number;
+  /** Episodes 1..freeEpisodes stream without login. */
+  freeEpisodes: number;
+  /** Coins charged for one locked episode. */
+  unlockCost: number;
+  editorRank: number;
+  isNew: boolean;
+  badge?: string;
+  episodes: Episode[];
+};
+
+/** FoxDramas-style genre chips (same 19 genres as the benchmark). */
+export const GENRES = [
+  "로맨스",
+  "가족",
+  "복수",
+  "사극",
+  "미스터리",
+  "시대물",
+  "판타지",
+  "민국시대",
+  "달콤로맨스",
+  "시스템",
+  "타임슬립",
+  "환생",
+  "도시",
+  "재벌",
+  "역전",
+  "애증",
+  "귀여운아기",
+  "후궁",
+] as const;
+
+const shiningRecord: Series = {
+  id: "shining-record",
+  title: "그 빛나는 기록",
+  titleEn: "THE SHINING CHRONICLE",
+  tagline: "바람이 악보를 뒤집은 날, 내 인생의 조가 바뀌었다",
+  shortSynopsis:
+    "무대에서 잘릴 위기의 첼리스트와 그녀의 손을 붙잡은 프로듀서 — 440Hz의 약속으로 자기 이름의 무대를 되찾는 5부작.",
+  synopsis:
+    "오송역 승강장, 바람에 날린 악보 한 장. 프로듀서 송창기는 그 악보의 주인을 찾아가고, 그녀의 손끝이 이미 굳어 있다는 것을 알아챈다. 3년 전 가장 막막했던 밤, 이 멜로디 하나로 다시 살아볼 마음을 먹었던 사람이 바로 그였으니까. 첼리스트 지망생 서윤아는 빚과 부상, 그리고 회사가 거는 조건 사이에서 자기 소리를 지키려 한다. 《그 빛나는 기록》은 무대에서 밀려나기 직전의 두 사람이 '440Hz'라는 약속 하나로 서로의 손을 붙잡고, 회사가 아니라 자기 이름으로 서는 무대까지 가는 세로형 숏드라마 전 5화다.",
+  genres: ["로맨스", "달콤로맨스", "음악", "성장", "역전"],
+  cover: "/covers/shining-record.jpg",
+  poster: "/covers/shining-record-poster.jpg",
+  totalEpisodes: 5,
+  freeEpisodes: 3,
+  unlockCost: 30,
+  editorRank: 1,
+  isNew: true,
+  badge: "신작",
+  episodes: [
+    {
+      number: 1,
+      title: "바람에 날린 한 장",
+      duration: 94.4,
+      video: "/videos/ep01.mp4",
+      subs: [{ lang: "en", label: "English", src: "/subs/shining-record/ep01.vtt" }],
+    },
+    {
+      number: 2,
+      title: "얼음찜질",
+      duration: 94.2,
+      video: "/videos/ep02.mp4",
+      subs: [{ lang: "en", label: "English", src: "/subs/shining-record/ep02.vtt" }],
+    },
+    {
+      number: 3,
+      title: "네 개의 손",
+      duration: 92.5,
+      video: "/videos/ep03.mp4",
+      subs: [{ lang: "en", label: "English", src: "/subs/shining-record/ep03.vtt" }],
+    },
+    {
+      number: 4,
+      title: "2분",
+      duration: 92.8,
+      video: "/videos/ep04.mp4",
+      subs: [{ lang: "en", label: "English", src: "/subs/shining-record/ep04.vtt" }],
+    },
+    {
+      number: 5,
+      title: "만년필로 긋는 선",
+      duration: 96.9,
+      video: "/videos/ep05.mp4",
+      subs: [{ lang: "en", label: "English", src: "/subs/shining-record/ep05.vtt" }],
+    },
+  ],
+};
+
+const firstSnow: Series = {
+  id: "first-snow",
+  title: "첫눈의 온도",
+  titleEn: "THE TEMPERATURE OF FIRST SNOW",
+  tagline: "첫눈이 내리면, 그 겨울의 온도가 다시 떠오른다",
+  shortSynopsis:
+    "첫눈이 오는 저녁, 한 겨울의 온도가 집으로 가는 길에 내려앉는다. 기억은 눈처럼 내려앉는 62초 스페셜.",
+  synopsis:
+    "첫눈이 오는 저녁, 집으로 가는 길. 창가에 내려앉은 눈처럼 기억도 조용히 쌓인다. 따뜻한 한 잔의 온도가 지금, 이 순간의 마음을 녹인다. 《첫눈의 온도》는 설담(SEOLDAM)의 겨울을 담은 62초 세로형 스페셜 숏드라마다.",
+  genres: ["로맨스", "달콤로맨스"],
+  cover: "/covers/first-snow.jpg",
+  poster: "/covers/first-snow-poster.jpg",
+  totalEpisodes: 1,
+  freeEpisodes: 1,
+  unlockCost: 30,
+  editorRank: 2,
+  isNew: true,
+  badge: "신작",
+  episodes: [
+    {
+      number: 1,
+      title: "첫눈이 오는 저녁",
+      duration: 62,
+      video: "/videos/first-snow.mp4",
+      subs: [
+        { lang: "ko", label: "한국어", src: "/subs/first-snow/ko.vtt" },
+        { lang: "en", label: "English", src: "/subs/first-snow/en.vtt" },
+      ],
+    },
+  ],
+};
+
+const oneMoreBowl: Series = {
+  id: "one-more-bowl",
+  title: "한 그릇 더",
+  titleEn: "ONE MORE BOWL",
+  tagline: "엄마가 남긴 마지막 질문 — “밥 먹었어요?”",
+  shortSynopsis:
+    "2019년 12월 20일. 엄마를 떠나보낸 딸에게 남은 건 한 통의 편지와 한 그릇의 온기였다.",
+  synopsis:
+    "2019년 12월 20일, 딸은 엄마의 노트를 발견한다. \"밥은 먹었니\" 묻고 싶었다는 마지막 문장. 엄마를 떠나보낸 뒤에야 읽게 된 한 통의 편지, 그리고 남겨진 한 그릇의 온기. 《한 그릇 더》는 가족의 밥상을 소재로 한 44초 세로형 티저 숏드라마다.",
+  genres: ["가족", "도시"],
+  cover: "/covers/one-more-bowl.jpg",
+  totalEpisodes: 1,
+  freeEpisodes: 1,
+  unlockCost: 30,
+  editorRank: 3,
+  isNew: true,
+  badge: "신작",
+  episodes: [
+    {
+      number: 1,
+      title: "한 그릇 더",
+      duration: 44.8,
+      video: "/videos/one-more-bowl.mp4",
+      subs: [],
+    },
+  ],
+};
+
+const halmeoni: Series = {
+  id: "halmeoni",
+  title: "할머니의 이름",
+  titleEn: "MY GRANDMOTHER'S NAME",
+  tagline: "호적에 없던 이름 — 100년 만에 찾은 한 사람의 기록",
+  shortSynopsis:
+    "“엄마, 할머니 이름이 뭐였지?” 호적에도 기억에도 없던 이름 淑夫人李氏를 3D·VFX로 되살린 38초.",
+  synopsis:
+    "엄마가 조용히 묻는다. \"할머니 이름이 뭐였지?\" 호적에는 '故人'이라 적혀 있고, 가족의 기억에도 이름은 남아 있지 않다. 고문서 사이에서 되살아난 한 이름 — 淑夫人李氏. 《할머니의 이름》은 기록 속에서 지워진 사람의 이름을 3D·VFX로 되살린 세로형 숏드라마다.",
+  genres: ["가족", "미스터리", "시대물"],
+  cover: "/covers/halmeoni.jpg",
+  totalEpisodes: 1,
+  freeEpisodes: 1,
+  unlockCost: 30,
+  editorRank: 4,
+  isNew: false,
+  episodes: [
+    {
+      number: 1,
+      title: "淑夫人李氏",
+      duration: 38.6,
+      video: "/videos/halmeoni.mp4",
+      subs: [{ lang: "ko", label: "한국어", src: "/subs/halmeoni/ko.vtt" }],
+    },
+  ],
+};
+
+const blank: Series = {
+  id: "blank",
+  title: "빈칸",
+  titleEn: "THE BLANK",
+  tagline: "1950년, 불에 탄 기록 한 장. 재 사이에서 빈칸을 읽는다.",
+  shortSynopsis:
+    "붓이 재를 쓸어내리고, 돋보기 너머 기록을 읽는 눈 — 무대사 단편 《빈칸》.",
+  synopsis:
+    "1950년, 불에 탄 기록 한 장. 붓이 재를 쓸어내리고, 물 한 방울이 종이 위에 떨어진다. 돋보기 너머, 기록을 읽는 눈. 사라진 글자를 대신해 남은 것은 빈칸 — 《빈칸 THE BLANK》은 대사 없이 기록의 상처와 복원을 그린 45초 세로형 단편이다.",
+  genres: ["미스터리", "판타지", "시대물"],
+  cover: "/covers/blank.jpg",
+  totalEpisodes: 1,
+  freeEpisodes: 1,
+  unlockCost: 30,
+  editorRank: 5,
+  isNew: false,
+  episodes: [
+    {
+      number: 1,
+      title: "빈칸",
+      duration: 45,
+      video: "/videos/blank.mp4",
+      subs: [{ lang: "ko", label: "한국어", src: "/subs/blank/ko.vtt" }],
+    },
+  ],
+};
+
+/** Editor-curated order (rank 1 first). */
+export const SERIES: readonly Series[] = [
+  shiningRecord,
+  firstSnow,
+  oneMoreBowl,
+  halmeoni,
+  blank,
+];
+
+export function getSeries(id: string): Series | undefined {
+  return SERIES.find((s) => s.id === id);
+}
+
+export function getEpisode(series: Series, number: number): Episode | undefined {
+  return series.episodes.find((e) => e.number === number);
+}
+
+export function isFreeEpisode(series: Series, number: number): boolean {
+  return number >= 1 && number <= series.freeEpisodes;
+}
+
+/** Series sorted by editor rank, used for the ranking list + hero carousel. */
+export function editorRanking(): Series[] {
+  return [...SERIES].sort((a, b) => a.editorRank - b.editorRank);
+}
+
+export function newSeries(): Series[] {
+  return editorRanking().filter((s) => s.isNew);
+}
+
+/** Popular rail: editor rank order (same set until real metrics exist). */
+export function popularSeries(): Series[] {
+  return editorRanking();
+}
+
+export function seriesByGenre(genre: string | null): Series[] {
+  if (!genre) return editorRanking();
+  return editorRanking().filter((s) => s.genres.includes(genre));
+}
+
+export function nextEpisode(series: Series, number: number): Episode | undefined {
+  return series.episodes.find((e) => e.number === number + 1);
+}
