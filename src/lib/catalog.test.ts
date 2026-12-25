@@ -70,7 +70,22 @@ describe("catalog data", () => {
     expect(getEpisode(pilot, 99)).toBeUndefined();
   });
 
+  it("the flagship original pilot (fired-today) is editor #1 with 1~3화 free and the EP.04 teaser locked", () => {
+    expect(editorRanking()[0].id).toBe("fired-today");
+    const flagship = getSeries("fired-today")!;
+    expect(flagship.editorRank).toBe(1);
+    expect(flagship.title).toBe("해고당한 날, 백수 남편의 속마음이 들렸다");
+    expect(flagship.totalEpisodes).toBe(4);
+    expect(flagship.freeEpisodes).toBe(3);
+    expect(flagship.unlockCost).toBe(30);
+    expect([1, 2, 3].every((n) => isFreeEpisode(flagship, n))).toBe(true);
+    expect(isFreeEpisode(flagship, 4)).toBe(false);
+    expect(getEpisode(flagship, 4)!.title).toContain("4화 예고");
+  });
+
   it("genre filter returns matching series and empty list for unused genres", () => {
+    expect(seriesByGenre("로맨스").map((s) => s.id)).toContain("fired-today");
+    expect(seriesByGenre("역전").map((s) => s.id)).toContain("fired-today");
     expect(seriesByGenre("로맨스").map((s) => s.id)).toContain("shining-record");
     expect(seriesByGenre("로맨스").map((s) => s.id)).toContain("first-snow");
     expect(seriesByGenre("가족").map((s) => s.id)).toEqual(
@@ -84,6 +99,11 @@ describe("catalog data", () => {
   });
 
   it("new releases are flagged", () => {
-    expect(newSeries().map((s) => s.id)).toEqual(["shining-record", "first-snow", "one-more-bowl"]);
+    expect(newSeries().map((s) => s.id)).toEqual([
+      "fired-today",
+      "shining-record",
+      "first-snow",
+      "one-more-bowl",
+    ]);
   });
 });

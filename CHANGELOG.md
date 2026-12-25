@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.0 — 2026-12-26
+
+### Added
+- Flagship original pilot 《해고당한 날, 백수 남편의 속마음이 들렸다》 (EN: *Fired Today, I Heard My Unemployed Husband's Mind*)
+  as hero carousel slide #1 and editor ranking #1: EP.01 해고 통지서 (53.2s), EP.02 회장님의 아내 (58.0s),
+  EP.03 할머니의 조건 (56.5s) free · EP.04 teaser “5살 아들이 찾아왔다 · 4화 예고” (7.7s) locked
+  (30 coins / full-series pass ₩9,900 / VIP). Korean WebVTT subtitles, 600×800 cover + 800×1200 poster from the official poster.
+- `supabase/migrations/0002_fired_today.sql` — upserts the flagship + 4 episodes and shifts the previous ranking down one step.
+- English UI chrome (`?lang=en` → `df_lang` cookie): home, bottom tabs, player, paywall, exit-guard modal (i18n.ts + proxy.ts).
+
+### Changed
+- Magic-link redirect uses the exact allow-listed URL (`/auth/callback`); `next` travels in a short-lived `df_next` cookie.
+- Previous titles re-ranked: shining-record 2, first-snow 3, one-more-bowl 4, halmeoni 5, blank 6.
+
 ## 0.1.0 — 2026-12-26
 
 ### Added

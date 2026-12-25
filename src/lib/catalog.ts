@@ -64,6 +64,60 @@ export const GENRES = [
   "후궁",
 ] as const;
 
+/**
+ * Original vertical short-drama pilot (2026-12-26) — the flagship #1 title:
+ * hero carousel slide 1 + editor ranking 1. Episodes 1–3 free, EP.04 teaser locked (30 coins / series pass / VIP).
+ */
+const firedToday: Series = {
+  id: "fired-today",
+  title: "해고당한 날, 백수 남편의 속마음이 들렸다",
+  titleEn: "FIRED TODAY, I HEARD MY UNEMPLOYED HUSBAND'S MIND",
+  tagline: "회장님인 건… 안 보이네?",
+  shortSynopsis:
+    "해고당한 날, 이혼 서류에 도장을 찍으려는 순간 — 3년 백수 남편의 속마음이 들리기 시작했다.",
+  synopsis:
+    "해고 통지서를 손에 쥔 날, 이혼 서류에 도장을 찍으려는 순간 한서린은 남편 강도윤의 속마음을 듣기 시작한다. “내일, 나랑 회사 가줄래?” 태산그룹 신임 회장이 3년간 백수로 위장해 온 남편이었다. 팀장 윤채원의 해고 통보, 할머니 회장의 조건, 그리고 빨간 코트의 낯선 여인과 아이까지 — 《해고당한 날, 백수 남편의 속마음이 들렸다》는 해고·이혼·속마음 청취로 시작해 ‘회장님의 아내’로 뒤집히는 세로형 숏드라마. 1~3화 무료, 4화부터 유료 공개.",
+  genres: ["로맨스", "미스터리", "역전"],
+  cover: "/covers/fired-today.jpg",
+  poster: "/covers/fired-today-poster.jpg",
+  totalEpisodes: 4,
+  freeEpisodes: 3,
+  unlockCost: 30,
+  editorRank: 1,
+  isNew: true,
+  badge: "신작",
+  episodes: [
+    {
+      number: 1,
+      title: "해고 통지서",
+      duration: 53.2,
+      video: "/videos/fired-today-ep01.mp4",
+      subs: [{ lang: "ko", label: "한국어", src: "/subs/fired-today/ep01.vtt" }],
+    },
+    {
+      number: 2,
+      title: "회장님의 아내",
+      duration: 58.0,
+      video: "/videos/fired-today-ep02.mp4",
+      subs: [{ lang: "ko", label: "한국어", src: "/subs/fired-today/ep02.vtt" }],
+    },
+    {
+      number: 3,
+      title: "할머니의 조건",
+      duration: 56.5,
+      video: "/videos/fired-today-ep03.mp4",
+      subs: [{ lang: "ko", label: "한국어", src: "/subs/fired-today/ep03.vtt" }],
+    },
+    {
+      number: 4,
+      title: "5살 아들이 찾아왔다 · 4화 예고",
+      duration: 7.7,
+      video: "/videos/fired-today-ep04-teaser.mp4",
+      subs: [{ lang: "ko", label: "한국어", src: "/subs/fired-today/ep04.vtt" }],
+    },
+  ],
+};
+
 const shiningRecord: Series = {
   id: "shining-record",
   title: "그 빛나는 기록",
@@ -79,7 +133,7 @@ const shiningRecord: Series = {
   totalEpisodes: 5,
   freeEpisodes: 3,
   unlockCost: 30,
-  editorRank: 1,
+  editorRank: 2,
   isNew: true,
   badge: "신작",
   episodes: [
@@ -136,7 +190,7 @@ const firstSnow: Series = {
   totalEpisodes: 1,
   freeEpisodes: 1,
   unlockCost: 30,
-  editorRank: 2,
+  editorRank: 3,
   isNew: true,
   badge: "신작",
   episodes: [
@@ -167,7 +221,7 @@ const oneMoreBowl: Series = {
   totalEpisodes: 1,
   freeEpisodes: 1,
   unlockCost: 30,
-  editorRank: 3,
+  editorRank: 4,
   isNew: true,
   badge: "신작",
   episodes: [
@@ -195,7 +249,7 @@ const halmeoni: Series = {
   totalEpisodes: 1,
   freeEpisodes: 1,
   unlockCost: 30,
-  editorRank: 4,
+  editorRank: 5,
   isNew: false,
   episodes: [
     {
@@ -222,7 +276,7 @@ const blank: Series = {
   totalEpisodes: 1,
   freeEpisodes: 1,
   unlockCost: 30,
-  editorRank: 5,
+  editorRank: 6,
   isNew: false,
   episodes: [
     {
@@ -237,6 +291,7 @@ const blank: Series = {
 
 /** Editor-curated order (rank 1 first). */
 export const SERIES: readonly Series[] = [
+  firedToday,
   shiningRecord,
   firstSnow,
   oneMoreBowl,

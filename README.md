@@ -37,7 +37,7 @@ FoxDramas(`https://kr.foxdramas.com`)의 실측 UI/UX·수익화 구조를 그�
 
 | 구분 | 상품 | 가격(표시 KRW) | Polar USD | 지급 |
 |---|---|---|---|---|
-| 무료 | 1~3화 | ₩0 | — | 로그인 없이 시청 (파일럿 《그 빛나는 기록》 5화 중 1~3화) |
+| 무료 | 1~3화 | ₩0 | — | 로그인 없이 시청 (메인 1번 《해고당한 날, 백수 남편의 속마음이 들렸다》 1~3화 무료 → 4화 예고 잠금, 《그 빛나는 기록》 5화 중 1~3화) |
 | 코인 | 편당 잠금 해제 | 30코인 | — | 보너스 코인부터 차감 → 유료 코인 |
 | 단건 오퍼 | **본작 전편 바로 시청** | ~~₩34,900~~ → **₩9,900** | $6.99 | 해당 시리즈 전 회차 잠금 해제 |
 | VIP | 1주 VIP | ₩34,900 | $24.99 | 7일 |
@@ -53,6 +53,10 @@ FoxDramas(`https://kr.foxdramas.com`)의 실측 UI/UX·수익화 구조를 그�
 
 | 시리즈 | 회차 | 원본 소스 | 길이 |
 |---|---|---|---|
+| **《해고당한 날, 백수 남편의 속마음이 들렸다》** (에디터 1위 · 히어로 1번) | 1화 해고 통지서 | `short-drama-pilot/video/ep01_web_720x1280.mp4` | 53.2s |
+| | 2화 회장님의 아내 | `short-drama-pilot/video/ep02_web_720x1280.mp4` | 58.0s |
+| | 3화 할머니의 조건 | `short-drama-pilot/video/ep03_web_720x1280.mp4` | 56.5s |
+| | 4화 5살 아들이 찾아왔다 · **4화 예고**(잠금) | `ep03_web` 마지막 7.72s(EP.04 예고+엔드카드) 컷 | 7.7s |
 | 《그 빛나는 기록》 | 1화 바람에 날린 한 장 | `scene-webdrama-20261231/EP01_v3_web.mp4` | 94.4s |
 | | 2화 얼음찜질 | `scene-ep02-promptcraft-20261219/EP02_얼음찜질_v2.mp4` → 720p 재인코딩 | 94.2s |
 | | 3화 네 개의 손 | `scene-ep03-05-promptcraft-20261220/EP03_네개의손_v1_web.mp4` | 92.5s |
@@ -63,7 +67,9 @@ FoxDramas(`https://kr.foxdramas.com`)의 실측 UI/UX·수익화 구조를 그�
 | 《할머니의 이름》 | 1화 淑夫人李氏 | `video-promo-series-20261221/remake/halmeoni/HALMEONI_remake_upload.mp4` → 720p | 38.6s |
 | 《빈칸》 | 1화 | `video-promo-series-20261221/remake/blank/BLANK_remake_upload.mp4` → 720p | 45.0s |
 
-자막: `public/subs/**/*.vtt` (WebVTT). 《그 빛나는 기록》은 영문 자막, 《첫눈의 온도》는 한·영, 《할머니의 이름》·《빈칸》은 한국어 자막.
+자막: `public/subs/**/*.vtt` (WebVTT). 《해고당한 날…》은 한국어 자막(`subs/fired-today/ep01~04.vtt`, SRT→VTT), 《그 빛나는 기록》은 영문 자막, 《첫눈의 온도》는 한·영, 《할머니의 이름》·《빈칸》은 한국어 자막.
+
+> 메인 1번 포스터: `short-drama-pilot/art/poster/poster_1080x1920.jpg` → `public/covers/fired-today.jpg`(600×800 3:4 크롭)·`fired-today-poster.jpg`(800×1200 2:3 크롭).
 
 ## 빠른 시작
 
@@ -92,7 +98,7 @@ npm run build
 
 ## DB 마이그레이션
 
-`supabase/migrations/0001_drama_init.sql` — 공유 프로젝트에 `drama_` 테이블 8종 + RLS + SECURITY DEFINER RPC 8종 + 시드.
+`supabase/migrations/0001_drama_init.sql` + `0002_fired_today.sql` — 공유 프로젝트에 `drama_` 테이블 8종 + RLS + SECURITY DEFINER RPC 8종 + 시드(6시리즈 13화; 0002는 메인 1번 《해고당한 날…》 추가 + 기존 순위 한 칸씩 하락).
 Supabase Management API(`POST /v1/projects/oxmahiukcsptjjrufuaz/database/query`)로 적용했습니다.
 
 | 테이블 | 용도 | RLS |
