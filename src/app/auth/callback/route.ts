@@ -1,5 +1,5 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseServerClient } from "@/lib/server/supabase";
 
 function clientIp(request: Request): string {
@@ -23,12 +23,15 @@ function signInFailure(origin: string, reason: string, code?: string): NextRespo
  *  - Email templates using token_hash arrive with `?token_hash=...&type=...`
  * On success: redirect to `next` (default /me).
  */
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type");
-  const rawNext = url.searchParams.get("next") ?? "/me";
+  // `next` comes from the query (?next=) or, for the allow-listed exact redirect
+  // URL (…/auth/callback), from the short-lived df_next cookie set by /login.
+  const cookieNext = request.cookies.get("df_next")?.value;
+  const rawNext = url.searchParams.get("next") ?? (cookieNext ? decodeURIComponent(cookieNext) : "/me");
   const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/me";
 
   // clientIp is only read for parity with the sign-in audit log shape.
@@ -64,5 +67,7 @@ export async function GET(request: Request) {
     );
   }
 
-  return NextResponse.redirect(new URL(next, url.origin));
+  const response = NextResponse.redirect(new URL(next, url.origin));
+  if (cookieNext) response.cookies.set("df_next", "", { maxAge: 0, path: "/" });
+  return response;
 }

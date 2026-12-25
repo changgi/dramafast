@@ -33,7 +33,14 @@ export function LoginForm({
     }
     setBusy(true);
     try {
-      const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
+      // Exact allow-listed redirect URL (no query string): Supabase falls back to
+      // the project Site URL when the redirect does not match the allow list.
+      const redirectTo = `${window.location.origin}/auth/callback`;
+      try {
+        document.cookie = `df_next=${encodeURIComponent(next)}; path=/; max-age=900; samesite=lax`;
+      } catch {
+        // cookie is optional — callback falls back to /me
+      }
       const { error: otpError } = await supabase.auth.signInWithOtp({
         email: trimmed,
         options: { emailRedirectTo: redirectTo },
