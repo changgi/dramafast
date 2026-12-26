@@ -28,6 +28,7 @@ import {
   writeSubsOn,
 } from "@/lib/client-store";
 import { useLang } from "@/components/lang-provider";
+import { isAllowedCheckoutUrl } from "@/lib/checkout-url";
 import { badgeLabel, t, tierName } from "@/lib/i18n";
 import { editorRanking, type Series } from "@/lib/catalog";
 import { formatDuration, formatNumber, isVipActive } from "@/lib/format";
@@ -282,7 +283,12 @@ export function Player({ series, episodeNumber, access, wallet, signedIn, locked
       });
       const data = (await res.json()) as CheckoutResponse;
       if (res.ok && data.url) {
-        window.location.href = data.url;
+        if (!isAllowedCheckoutUrl(data.url)) {
+          setPayError(t(lang, "paywall.checkoutFail"));
+          setPayBusy(null);
+          return;
+        }
+        window.location.href = data.url;  // nextsast:ignore KR-GOV-KISA-5-02-OPEN-REDIRECT — isAllowedCheckoutUrl 로 https·polar.sh 호스트를 확인한 주소만 이동
         return;
       }
       setPayError(data.error?.message ?? t(lang, "paywall.checkoutFail"));

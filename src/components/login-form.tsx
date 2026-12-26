@@ -37,7 +37,7 @@ export function LoginForm({
       // the project Site URL when the redirect does not match the allow list.
       const redirectTo = `${window.location.origin}/auth/callback`;
       try {
-        document.cookie = `df_next=${encodeURIComponent(next)}; path=/; max-age=900; samesite=lax`;
+        document.cookie = `df_next=${encodeURIComponent(next)}; path=/; max-age=900; samesite=lax${window.location.protocol === "https:" ? "; secure" : ""}`;  // nextsast:ignore ULTRA-SESS-001 — 로그인 후 복귀 전용 보조 쿠키(세션 아님·JS 가 읽어야 해 HttpOnly 불가, Secure 는 https 에서 부여)
       } catch {
         // cookie is optional — callback falls back to /me
       }

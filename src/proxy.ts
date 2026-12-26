@@ -20,9 +20,9 @@ export function proxy(request: NextRequest) {
 
     const response = NextResponse.next({ request: { headers } });
     response.cookies.set(LANG_COOKIE, lang, {
+      sameSite: "lax", secure: process.env.NODE_ENV === "production", httpOnly: true,
       path: "/",
       maxAge: 60 * 60 * 24 * 30,
-      sameSite: "lax",
     });
     return response;
   }
