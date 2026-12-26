@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.0 — 2026-12-26 (evening)
+
+### Added
+- Original #2 《10년 전으로 돌아온 날, 남편의 비밀 장부를 열었다》 (`secret-ledger`) **EP.04~06 full episodes**
+  (replaces the 7.8s EP.04 teaser): EP.04 〈그날, 당신은 알고 있었다〉 (54.1s), EP.05 〈차유진, 세 번째 이름〉 (52.4s),
+  EP.06 〈이번엔, 내가 먼저 끝낸다〉 (52.0s, 완결) — EP.01~03 free, EP.04~06 locked (30 coins / series pass / VIP).
+  Korean WebVTT for ep04~06.
+- New original #3 《간호조무사라던 며느리, 알고 보니 병원 원장이었다》 (`nurse-director`, EN: *The Nurse They Scorned Was the
+  Hospital Director*) as hero slide #3 + editor ranking #3 — family / reversal / revenge drama:
+  EP.01 〈간호조무사 며느리〉 (54.9s), EP.02 〈수술실에 누운 시어머니〉 (59.3s), EP.03 〈수술 동의서〉 (59.7s) free ·
+  EP.04 teaser 〈수술비 청구서 · 4화 예고〉 (7.5s) locked (30 coins / series pass / VIP).
+  600×800 cover + 800×1200 poster, Korean WebVTT ep01~04, genres 가족·역전·복수, badge 신작.
+- `supabase/migrations/0004_nurse_director.sql` — updates `secret-ledger` (total 6, episodes 4~6), inserts `nurse-director`
+  + 4 episodes, shifts editor ranks (shining-record 4, first-snow 5, one-more-bowl 6, halmeoni 7, blank 8).
+  Removes the old `secret-ledger-ep04-teaser.mp4` asset.
+
+### Changed
+- `src/lib/catalog.ts` mirrors the same catalogue; tests updated (45 specs: secret-ledger EP.04~06 full, new nurse-director #3).
+
 ## 0.3.0 — 2026-12-26
 
 ### Added

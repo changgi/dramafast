@@ -88,19 +88,43 @@ describe("catalog data", () => {
     expect(flagship.episodes.find((e) => e.number === 4)!.duration).toBeGreaterThan(50);
   });
 
-  it("original #2 (secret-ledger) is editor #2 — 10년 전 회귀 복수극, 1~3화 free and EP.04 teaser locked", () => {
+  it("original #2 (secret-ledger) is editor #2 — 10년 전 회귀 복수극, 1~3화 free and full EP.04~06 locked", () => {
     expect(editorRanking()[1].id).toBe("secret-ledger");
     const s2 = getSeries("secret-ledger")!;
     expect(s2.title).toBe("10년 전으로 돌아온 날, 남편의 비밀 장부를 열었다");
-    expect(s2.totalEpisodes).toBe(4);
+    expect(s2.totalEpisodes).toBe(6);
     expect(s2.freeEpisodes).toBe(3);
     expect(s2.unlockCost).toBe(30);
     expect(s2.editorRank).toBe(2);
     expect([1, 2, 3].every((n) => isFreeEpisode(s2, n))).toBe(true);
-    expect(isFreeEpisode(s2, 4)).toBe(false);
-    expect(getEpisode(s2, 4)!.title).toContain("4화 예고");
+    expect([4, 5, 6].every((n) => !isFreeEpisode(s2, n))).toBe(true);
+    expect(s2.episodes.slice(3).map((e) => e.title)).toEqual([
+      "그날, 당신은 알고 있었다",
+      "차유진, 세 번째 이름",
+      "이번엔, 내가 먼저 끝낸다",
+    ]);
+    expect(s2.episodes.slice(3).every((e) => e.duration > 50)).toBe(true);
     expect(seriesByGenre("타임슬립").map((x) => x.id)).toContain("secret-ledger");
-    expect(seriesByGenre("복수").map((x) => x.id)).toEqual(["secret-ledger"]);
+    expect(seriesByGenre("복수").map((x) => x.id)).toEqual(["secret-ledger", "nurse-director"]);
+  });
+
+  it("original #3 (nurse-director) is editor #3 — 병원 원장 며느리 역전극, 1~3화 free and EP.04 teaser locked", () => {
+    expect(editorRanking()[2].id).toBe("nurse-director");
+    const s3 = getSeries("nurse-director")!;
+    expect(s3.title).toBe("간호조무사라던 며느리, 알고 보니 병원 원장이었다");
+    expect(s3.totalEpisodes).toBe(4);
+    expect(s3.freeEpisodes).toBe(3);
+    expect(s3.unlockCost).toBe(30);
+    expect(s3.editorRank).toBe(3);
+    expect(s3.isNew).toBe(true);
+    expect(s3.badge).toBe("신작");
+    expect([1, 2, 3].every((n) => isFreeEpisode(s3, n))).toBe(true);
+    expect(isFreeEpisode(s3, 4)).toBe(false);
+    expect(getEpisode(s3, 4)!.title).toContain("4화 예고");
+    expect(s3.episodes[0].duration).toBeGreaterThan(50);
+    expect(s3.episodes[2].duration).toBeGreaterThan(50);
+    expect(seriesByGenre("가족").map((x) => x.id)).toContain("nurse-director");
+    expect(seriesByGenre("역전").map((x) => x.id)).toEqual(["fired-today", "nurse-director", "shining-record"]);
   });
 
   it("genre filter returns matching series and empty list for unused genres", () => {
@@ -111,7 +135,7 @@ describe("catalog data", () => {
     expect(seriesByGenre("가족").map((s) => s.id)).toEqual(
       expect.arrayContaining(["one-more-bowl", "halmeoni"]),
     );
-    expect(seriesByGenre("복수").map((s) => s.id)).toEqual(["secret-ledger"]);
+    expect(seriesByGenre("복수").map((s) => s.id)).toEqual(["secret-ledger", "nurse-director"]);
     expect(seriesByGenre(null)).toHaveLength(SERIES.length);
     expect(GENRES).toHaveLength(18);
     expect(GENRES).toContain("달콤로맨스");
@@ -122,6 +146,7 @@ describe("catalog data", () => {
     expect(newSeries().map((s) => s.id)).toEqual([
       "fired-today",
       "secret-ledger",
+      "nurse-director",
       "shining-record",
       "first-snow",
       "one-more-bowl",
