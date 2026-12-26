@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.0 — 2026-12-26
+
+### Added
+- Flagship 《해고당한 날, 백수 남편의 속마음이 들렸다》 **EP.04~06 full episodes** (replaces the 7.7s EP.04 teaser):
+  EP.04 〈5살 아들이 찾아왔다〉 (58.3s), EP.05 〈유전자 검사서의 비밀〉 (58.2s), EP.06 〈기억이 돌아온 날〉 (59.5s) —
+  EP.01~03 free, EP.04~06 locked (30 coins / series pass ₩9,900 / VIP). Korean WebVTT for ep04~06.
+- New original #2 《10년 전으로 돌아온 날, 남편의 비밀 장부를 열었다》 (`secret-ledger`, EN: *The Day I Returned Ten Years,
+  I Opened My Husband's Secret Ledger*) as hero slide #2 + editor ranking #2 — time-slip revenge family drama:
+  EP.01 〈10년 전, 그 아침〉 (54.2s), EP.02 〈장부의 첫 페이지〉 (52.4s), EP.03 〈내 몫을 찾는 방법〉 (54.5s) free ·
+  EP.04 teaser 〈그날, 당신은 알고 있었다 · 4화 예고〉 (7.8s) locked (30 coins / series pass / VIP).
+  600×800 cover + 800×1200 poster, Korean WebVTT ep01~04, genres 타임슬립·복수·가족.
+- `supabase/migrations/0003_expansion.sql` — updates `fired-today` (total 6, episodes 4~6), inserts `secret-ledger`
+  + 4 episodes, shifts editor ranks (shining-record 3, first-snow 4, one-more-bowl 5, halmeoni 6, blank 7).
+
+### Changed
+- `src/lib/catalog.ts` mirrors the same catalogue; tests updated (44 specs, includes secret-ledger as editor #2).
+
 ## 0.2.0 — 2026-12-26
 
 ### Added

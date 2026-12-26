@@ -70,17 +70,37 @@ describe("catalog data", () => {
     expect(getEpisode(pilot, 99)).toBeUndefined();
   });
 
-  it("the flagship original pilot (fired-today) is editor #1 with 1~3화 free and the EP.04 teaser locked", () => {
+  it("the flagship original (fired-today) is editor #1 with EP.01~03 free and full EP.04~06 locked", () => {
     expect(editorRanking()[0].id).toBe("fired-today");
     const flagship = getSeries("fired-today")!;
     expect(flagship.editorRank).toBe(1);
     expect(flagship.title).toBe("해고당한 날, 백수 남편의 속마음이 들렸다");
-    expect(flagship.totalEpisodes).toBe(4);
+    expect(flagship.totalEpisodes).toBe(6);
     expect(flagship.freeEpisodes).toBe(3);
     expect(flagship.unlockCost).toBe(30);
     expect([1, 2, 3].every((n) => isFreeEpisode(flagship, n))).toBe(true);
-    expect(isFreeEpisode(flagship, 4)).toBe(false);
-    expect(getEpisode(flagship, 4)!.title).toContain("4화 예고");
+    expect([4, 5, 6].every((n) => !isFreeEpisode(flagship, n))).toBe(true);
+    expect(flagship.episodes.slice(3).map((e) => e.title)).toEqual([
+      "5살 아들이 찾아왔다",
+      "유전자 검사서의 비밀",
+      "기억이 돌아온 날",
+    ]);
+    expect(flagship.episodes.find((e) => e.number === 4)!.duration).toBeGreaterThan(50);
+  });
+
+  it("original #2 (secret-ledger) is editor #2 — 10년 전 회귀 복수극, 1~3화 free and EP.04 teaser locked", () => {
+    expect(editorRanking()[1].id).toBe("secret-ledger");
+    const s2 = getSeries("secret-ledger")!;
+    expect(s2.title).toBe("10년 전으로 돌아온 날, 남편의 비밀 장부를 열었다");
+    expect(s2.totalEpisodes).toBe(4);
+    expect(s2.freeEpisodes).toBe(3);
+    expect(s2.unlockCost).toBe(30);
+    expect(s2.editorRank).toBe(2);
+    expect([1, 2, 3].every((n) => isFreeEpisode(s2, n))).toBe(true);
+    expect(isFreeEpisode(s2, 4)).toBe(false);
+    expect(getEpisode(s2, 4)!.title).toContain("4화 예고");
+    expect(seriesByGenre("타임슬립").map((x) => x.id)).toContain("secret-ledger");
+    expect(seriesByGenre("복수").map((x) => x.id)).toEqual(["secret-ledger"]);
   });
 
   it("genre filter returns matching series and empty list for unused genres", () => {
@@ -91,7 +111,7 @@ describe("catalog data", () => {
     expect(seriesByGenre("가족").map((s) => s.id)).toEqual(
       expect.arrayContaining(["one-more-bowl", "halmeoni"]),
     );
-    expect(seriesByGenre("복수")).toEqual([]);
+    expect(seriesByGenre("복수").map((s) => s.id)).toEqual(["secret-ledger"]);
     expect(seriesByGenre(null)).toHaveLength(SERIES.length);
     expect(GENRES).toHaveLength(18);
     expect(GENRES).toContain("달콤로맨스");
@@ -101,6 +121,7 @@ describe("catalog data", () => {
   it("new releases are flagged", () => {
     expect(newSeries().map((s) => s.id)).toEqual([
       "fired-today",
+      "secret-ledger",
       "shining-record",
       "first-snow",
       "one-more-bowl",

@@ -76,11 +76,11 @@ const firedToday: Series = {
   shortSynopsis:
     "해고당한 날, 이혼 서류에 도장을 찍으려는 순간 — 3년 백수 남편의 속마음이 들리기 시작했다.",
   synopsis:
-    "해고 통지서를 손에 쥔 날, 이혼 서류에 도장을 찍으려는 순간 한서린은 남편 강도윤의 속마음을 듣기 시작한다. “내일, 나랑 회사 가줄래?” 태산그룹 신임 회장이 3년간 백수로 위장해 온 남편이었다. 팀장 윤채원의 해고 통보, 할머니 회장의 조건, 그리고 빨간 코트의 낯선 여인과 아이까지 — 《해고당한 날, 백수 남편의 속마음이 들렸다》는 해고·이혼·속마음 청취로 시작해 ‘회장님의 아내’로 뒤집히는 세로형 숏드라마. 1~3화 무료, 4화부터 유료 공개.",
+    "해고 통지서를 손에 쥔 날, 이혼 서류에 도장을 찍으려는 순간 한서린은 남편 강도윤의 속마음을 듣기 시작한다. “내일, 나랑 회사 가줄래?” 태산그룹 신임 회장이 3년간 백수로 위장해 온 남편이었다. 팀장 윤채원의 해고 통보, 할머니 회장의 조건, 그리고 빨간 코트의 낯선 여인과 아이까지 — 《해고당한 날, 백수 남편의 속마음이 들렸다》는 해고·이혼·속마음 청취로 시작해 ‘회장님의 아내’로 뒤집히는 세로형 숏드라마. 1~3화 무료, 4~6화는 코인·전편 패스·VIP로 유료 공개.",
   genres: ["로맨스", "미스터리", "역전"],
   cover: "/covers/fired-today.jpg",
   poster: "/covers/fired-today-poster.jpg",
-  totalEpisodes: 4,
+  totalEpisodes: 6,
   freeEpisodes: 3,
   unlockCost: 30,
   editorRank: 1,
@@ -110,10 +110,78 @@ const firedToday: Series = {
     },
     {
       number: 4,
-      title: "5살 아들이 찾아왔다 · 4화 예고",
-      duration: 7.7,
-      video: "/videos/fired-today-ep04-teaser.mp4",
+      title: "5살 아들이 찾아왔다",
+      duration: 58.3,
+      video: "/videos/fired-today-ep04.mp4",
       subs: [{ lang: "ko", label: "한국어", src: "/subs/fired-today/ep04.vtt" }],
+    },
+    {
+      number: 5,
+      title: "유전자 검사서의 비밀",
+      duration: 58.2,
+      video: "/videos/fired-today-ep05.mp4",
+      subs: [{ lang: "ko", label: "한국어", src: "/subs/fired-today/ep05.vtt" }],
+    },
+    {
+      number: 6,
+      title: "기억이 돌아온 날",
+      duration: 59.5,
+      video: "/videos/fired-today-ep06.mp4",
+      subs: [{ lang: "ko", label: "한국어", src: "/subs/fired-today/ep06.vtt" }],
+    },
+  ],
+};
+
+/**
+ * Original vertical short-drama #2 (2026-12-26) — time-slip revenge family drama:
+ * hero carousel slide 2 + editor ranking 2. Episodes 1–3 free, EP.04 teaser locked (30 coins / series pass / VIP).
+ */
+const secretLedger: Series = {
+  id: "secret-ledger",
+  title: "10년 전으로 돌아온 날, 남편의 비밀 장부를 열었다",
+  titleEn: "THE DAY I RETURNED TEN YEARS, I OPENED MY HUSBAND'S SECRET LEDGER",
+  tagline: "이번엔, 내가 먼저 연다",
+  shortSynopsis:
+    "죽기 직전 10년 전 아침으로 돌아온 아내 — 남편의 비밀 장부를 세상에서 가장 먼저 펼쳤다.",
+  synopsis:
+    "죽기 직전으로 돌아간 그날이 아니라, 10년 전 신혼집 아침. 윤하린은 시어머니와 남편이 돌려가며 빼앗아 간 회사 지분과 32억의 행방을, 서재 책상 서랍 속 ‘비밀 장부’에서 먼저 발견한다. 수취인은 시어머니 고영숙, 뒷장에는 남편의 내연녀 차유진의 이름까지. 전생에 끝까지 넘기지 못했던 페이지를 이번엔 가장 먼저 연 하린은 이혼 소송과 횡령·보험사기 고소를 동시에 걸고, 배신한 몫을 전부 찾아 나선다. 《10년 전으로 돌아온 날, 남편의 비밀 장부를 열었다》는 회귀·복수·가족 서사의 세로형 숏드라마. 1~3화 무료, 4화부터 유료 공개.",
+  genres: ["타임슬립", "복수", "가족"],
+  cover: "/covers/secret-ledger.jpg",
+  poster: "/covers/secret-ledger-poster.jpg",
+  totalEpisodes: 4,
+  freeEpisodes: 3,
+  unlockCost: 30,
+  editorRank: 2,
+  isNew: true,
+  badge: "신작",
+  episodes: [
+    {
+      number: 1,
+      title: "10년 전, 그 아침",
+      duration: 54.2,
+      video: "/videos/secret-ledger-ep01.mp4",
+      subs: [{ lang: "ko", label: "한국어", src: "/subs/secret-ledger/ep01.vtt" }],
+    },
+    {
+      number: 2,
+      title: "장부의 첫 페이지",
+      duration: 52.4,
+      video: "/videos/secret-ledger-ep02.mp4",
+      subs: [{ lang: "ko", label: "한국어", src: "/subs/secret-ledger/ep02.vtt" }],
+    },
+    {
+      number: 3,
+      title: "내 몫을 찾는 방법",
+      duration: 54.5,
+      video: "/videos/secret-ledger-ep03.mp4",
+      subs: [{ lang: "ko", label: "한국어", src: "/subs/secret-ledger/ep03.vtt" }],
+    },
+    {
+      number: 4,
+      title: "그날, 당신은 알고 있었다 · 4화 예고",
+      duration: 7.8,
+      video: "/videos/secret-ledger-ep04-teaser.mp4",
+      subs: [{ lang: "ko", label: "한국어", src: "/subs/secret-ledger/ep04.vtt" }],
     },
   ],
 };
@@ -133,7 +201,7 @@ const shiningRecord: Series = {
   totalEpisodes: 5,
   freeEpisodes: 3,
   unlockCost: 30,
-  editorRank: 2,
+  editorRank: 3,
   isNew: true,
   badge: "신작",
   episodes: [
@@ -190,7 +258,7 @@ const firstSnow: Series = {
   totalEpisodes: 1,
   freeEpisodes: 1,
   unlockCost: 30,
-  editorRank: 3,
+  editorRank: 4,
   isNew: true,
   badge: "신작",
   episodes: [
@@ -221,7 +289,7 @@ const oneMoreBowl: Series = {
   totalEpisodes: 1,
   freeEpisodes: 1,
   unlockCost: 30,
-  editorRank: 4,
+  editorRank: 5,
   isNew: true,
   badge: "신작",
   episodes: [
@@ -249,7 +317,7 @@ const halmeoni: Series = {
   totalEpisodes: 1,
   freeEpisodes: 1,
   unlockCost: 30,
-  editorRank: 5,
+  editorRank: 6,
   isNew: false,
   episodes: [
     {
@@ -276,7 +344,7 @@ const blank: Series = {
   totalEpisodes: 1,
   freeEpisodes: 1,
   unlockCost: 30,
-  editorRank: 6,
+  editorRank: 7,
   isNew: false,
   episodes: [
     {
@@ -292,6 +360,7 @@ const blank: Series = {
 /** Editor-curated order (rank 1 first). */
 export const SERIES: readonly Series[] = [
   firedToday,
+  secretLedger,
   shiningRecord,
   firstSnow,
   oneMoreBowl,
