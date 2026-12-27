@@ -108,7 +108,7 @@ describe("catalog data", () => {
     expect(seriesByGenre("복수").map((x) => x.id)).toEqual(["secret-ledger", "nurse-director"]);
   });
 
-  it("original #3 (nurse-director) is editor #3 — 병원 원장 며느리 역전극, 1~3화 free and EP.04 teaser locked", () => {
+  it("original #3 (nurse-director) is editor #3 — 병원 원장 며느리 역전극, 1~3화 free and EP.04 〈수술비 청구서〉 finale locked", () => {
     expect(editorRanking()[2].id).toBe("nurse-director");
     const s3 = getSeries("nurse-director")!;
     expect(s3.title).toBe("간호조무사라던 며느리, 알고 보니 병원 원장이었다");
@@ -120,7 +120,12 @@ describe("catalog data", () => {
     expect(s3.badge).toBe("신작");
     expect([1, 2, 3].every((n) => isFreeEpisode(s3, n))).toBe(true);
     expect(isFreeEpisode(s3, 4)).toBe(false);
-    expect(getEpisode(s3, 4)!.title).toContain("4화 예고");
+    const finale = getEpisode(s3, 4)!;
+    expect(finale.title).toBe("수술비 청구서");
+    expect(finale.title).not.toContain("예고");
+    expect(finale.duration).toBeGreaterThan(50);
+    expect(finale.video).toBe("/videos/nurse-director-ep04.mp4");
+    expect(finale.subs[0].src).toBe("/subs/nurse-director/ep04.vtt");
     expect(s3.episodes[0].duration).toBeGreaterThan(50);
     expect(s3.episodes[2].duration).toBeGreaterThan(50);
     expect(seriesByGenre("가족").map((x) => x.id)).toContain("nurse-director");

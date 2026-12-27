@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 — 2026-12-28 (morning)
+
+### Added
+- Original #3 《간호조무사라던 며느리, 알고 보니 병원 원장이었다》 (`nurse-director`) **EP.04 〈수술비 청구서〉 full finale**
+  (replaces the 7.5s EP.04 teaser): 58.6s · 1080×1920 · −15.6 LUFS · Korean WebVTT 15 cues — EP.01~03 free,
+  EP.04 locked (30 coins / series pass / VIP). Series now complete: EP.01~04 (4화 최종화).
+- Updated 600×800 cover + 800×1200 poster for the EP.01~04 complete edition (`/covers/nurse-director.jpg`,
+  `/covers/nurse-director-poster.jpg`), new 16:9 thumbnail `art/poster/thumbnail_1280x720.jpg`.
+- `supabase/migrations/0005_nurse_director_finale.sql` — updates `nurse-director` synopsis + EP.04 final
+  (title 수술비 청구서, 58.6s, `/videos/nurse-director-ep04.mp4`, `/subs/nurse-director/ep04.vtt`).
+  Removes the old `nurse-director-ep04-teaser.mp4` asset.
+
+### Changed
+- `src/lib/catalog.ts` mirrors the same catalogue (EP.04 finale, updated synopsis); tests updated (nurse-director finale specs).
+
 ## 0.4.0 — 2026-12-26 (evening)
 
 ### Added
