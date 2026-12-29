@@ -51,23 +51,20 @@ FoxDramas(`https://kr.foxdramas.com`)의 실측 UI/UX·수익화 구조를 그�
 
 ## 실제 영상 연결 (모두 9:16 · 720×1280 웹 인코딩, `public/videos/`)
 
-| 시리즈 | 회차 | 원본 소스 | 길이 |
-|---|---|---|---|
-| **《해고당한 날, 백수 남편의 속마음이 들렸다》** (에디터 1위 · 히어로 1번) | 1화 해고 통지서 | `short-drama-pilot/video/ep01_web_720x1280.mp4` | 53.2s |
-| | 2화 회장님의 아내 | `short-drama-pilot/video/ep02_web_720x1280.mp4` | 58.0s |
-| | 3화 할머니의 조건 | `short-drama-pilot/video/ep03_web_720x1280.mp4` | 56.5s |
-| | 4화 5살 아들이 찾아왔다 · **4화 예고**(잠금) | `ep03_web` 마지막 7.72s(EP.04 예고+엔드카드) 컷 | 7.7s |
-| 《그 빛나는 기록》 | 1화 바람에 날린 한 장 | `scene-webdrama-20261231/EP01_v3_web.mp4` | 94.4s |
-| | 2화 얼음찜질 | `scene-ep02-promptcraft-20261219/EP02_얼음찜질_v2.mp4` → 720p 재인코딩 | 94.2s |
-| | 3화 네 개의 손 | `scene-ep03-05-promptcraft-20261220/EP03_네개의손_v1_web.mp4` | 92.5s |
-| | 4화 2분 | `.../EP04_2분_v1_web.mp4` | 92.8s |
-| | 5화 만년필로 긋는 선 | `.../EP05_만년필로긋는선_v1_web.mp4` | 96.9s |
-| 《첫눈의 온도》 | 1화 첫눈이 오는 저녁 | `new-video-contests-20261219` 마스터 v2 → 720p | 62.0s |
-| 《한 그릇 더》 | 1화 | `video-promo-series-20261221/teaser/한그릇더_티저_44s_9x16_업로드용.mp4` → 720p | 44.8s |
-| 《할머니의 이름》 | 1화 淑夫人李氏 | `video-promo-series-20261221/remake/halmeoni/HALMEONI_remake_upload.mp4` → 720p | 38.6s |
-| 《빈칸》 | 1화 | `video-promo-series-20261221/remake/blank/BLANK_remake_upload.mp4` → 720p | 45.0s |
+카탈로그(`src/lib/catalog.ts`, 8시리즈 25화)가 참조하는 25개 회차 파일이 모두 `public/videos/`에 있습니다.
 
-자막: `public/subs/**/*.vtt` (WebVTT). 《해고당한 날…》은 한국어 자막(`subs/fired-today/ep01~04.vtt`, SRT→VTT), 《그 빛나는 기록》은 영문 자막, 《첫눈의 온도》는 한·영, 《할머니의 이름》·《빈칸》은 한국어 자막.
+| 시리즈 | 회차 · 길이 | 파일 |
+|---|---|---|
+| **《해고당한 날, 백수 남편의 속마음이 들렸다》** (에디터 1위 · 히어로 1번) | 1~6화 (53.2 · 58.0 · 56.5 · 58.3 · 58.2 · 59.5s) — 1~3화 무료, 4~6화 잠금 | `fired-today-ep01~06.mp4` |
+| 《10년 전으로 돌아온 날, 남편의 비밀 장부를 열었다》 (에디터 2위) | 1~6화 (54.2 · 52.4 · 54.5 · 54.1 · 52.4 · 52.0s) — 1~3화 무료, 4~6화 잠금 | `secret-ledger-ep01~06.mp4` |
+| 《간호조무사라던 며느리, 알고 보니 병원 원장이었다》 (에디터 3위) | 1~4화 (54.9 · 59.3 · 59.7 · 58.6s) — 1~3화 무료, 4화 잠금(최종화) | `nurse-director-ep01~04.mp4` |
+| 《그 빛나는 기록》 | 1~5화 (94.4 · 94.2 · 92.5 · 92.8 · 96.9s) — 1~3화 무료 | `ep01~05.mp4` |
+| 《첫눈의 온도》 | 1화 (62.0s) — 무료 | `first-snow.mp4` |
+| 《한 그릇 더》 | 1화 (44.8s) — 무료 | `one-more-bowl.mp4` |
+| 《할머니의 이름》 | 1화 (38.6s) — 무료 | `halmeoni.mp4` |
+| 《빈칸》 | 1화 (45.0s) — 무료 | `blank.mp4` |
+
+자막: `public/subs/**/*.vtt` (WebVTT) — 《해고당한 날…》 한국어, 《그 빛나는 기록》 영문, 《첫눈의 온도》 한·영, 《할머니의 이름》·《빈칸》 한국어, 《10년 전으로 돌아온 날…》·《간호조무사라던 며느리…》 한국어.
 
 > 메인 1번 포스터: `short-drama-pilot/art/poster/poster_1080x1920.jpg` → `public/covers/fired-today.jpg`(600×800 3:4 크롭)·`fired-today-poster.jpg`(800×1200 2:3 크롭).
 
@@ -77,7 +74,7 @@ FoxDramas(`https://kr.foxdramas.com`)의 실측 UI/UX·수익화 구조를 그�
 npm install
 cp .env.example .env.local   # Supabase · Polar 값 채우기
 npm run dev                  # http://localhost:3000
-npm test                     # vitest 42개
+npm test                     # vitest 47개
 npm run typecheck
 npm run lint
 npm run build
@@ -98,7 +95,7 @@ npm run build
 
 ## DB 마이그레이션
 
-`supabase/migrations/0001_drama_init.sql` + `0002_fired_today.sql` — 공유 프로젝트에 `drama_` 테이블 8종 + RLS + SECURITY DEFINER RPC 8종 + 시드(6시리즈 13화; 0002는 메인 1번 《해고당한 날…》 추가 + 기존 순위 한 칸씩 하락).
+`supabase/migrations/0001_drama_init.sql` ~ `0005_nurse_director_finale.sql` (5개) — 공유 프로젝트에 `drama_` 테이블 8종 + RLS + SECURITY DEFINER RPC 8종 + 시드(8시리즈 25화). 0002는 메인 1번 《해고당한 날…》 추가, 0003은 《해고당한 날…》 4~6화와 《10년 전으로 돌아온 날…》 추가, 0004는 《간호조무사라던 며느리…》 추가, 0005는 그 EP.04 최종화 갱신.
 Supabase Management API(`POST /v1/projects/oxmahiukcsptjjrufuaz/database/query`)로 적용했습니다.
 
 | 테이블 | 용도 | RLS |
@@ -128,7 +125,14 @@ RPC(모두 `service_role`에만 execute): `drama_unlock_episode`, `drama_grant_c
 
 ## 검증
 
-- `npm test` — Vitest **42/42** (카탈로그 불변식·자막 파서·플랜 금액·접근 판정·웹훅 서명·지급 핸들러)
+- `npm test` — Vitest **47/47** (카탈로그 불변식·자막 파서·플랜 금액·접근 판정·웹훅 서명·지급 핸들러)
 - `npm run typecheck` · `npm run lint` · `npm run build` 통과
 - DB 롤백 스모크: 트리거 지갑 생성 → 코인 지급/멱등 → 4화 30코인 차감(보너스 우선) → 중복 `already` → VIP 7일 →
   5화 VIP 해제 → 전편 패스 → 출석/중복 차단 → 자동 해제 토글 (전부 롤백, 잔여 데이터 0)
+
+## 게이트 (자기시험 · 문서 수치)
+
+`.github/workflows/ci.yml` — push·PR `main` 마다 lint·typecheck·test·build 뒤 두 게이트 단계를 돌립니다(Node 22 · Python 3.12).
+
+- 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 코드에 결함을 넣어 `npm test`(vitest 8파일 47검사)가 실제로 0이 아닌 코드로 멈추는지 5케이스(깨끗한 상태 + Polar 체크아웃 URL 허용 목록 제거 · 무료 회차 경계 확대 · Polar 웹훅 재전송 창 제거 · 전편 패스 가격 변경)
+- 문서–코드 수치 동기화 — `python3 scripts/verify_doc_sync.py --gate`: README.md 의 수치를 저장소 실물과 대조 — Vitest **47**검사 · 카탈로그 **8**시리즈 **25**화 · Supabase 마이그레이션 **5**개 · Polar 상품 **7**종 · 장르 **18**종 · 잠금 해제 **30**코인 · 출석 보너스 **5**코인

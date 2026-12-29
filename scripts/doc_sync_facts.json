@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "updated": "2026-12-29",
+  "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 scripts/verify_doc_sync.py 가 잡는다. 값은 README.md 와 저장소 실물에서 다시 잰 것만 적는다(2026-12-29).",
+  "scan": [
+    "README.md"
+  ],
+  "history_window_lines": 6,
+  "history_markers": [
+    "\\b20\\d{2}-\\d{2}-\\d{2}\\b",
+    "\\b[0-9a-f]{7,40}\\b"
+  ],
+  "keep_marker": "doc-sync:keep",
+  "exempt_files": {},
+  "history_files": {},
+  "facts": [
+    {
+      "id": "vitest-tests",
+      "project": "dramafast",
+      "label": "Vitest 시험 수 (src/**/*.test.ts — npm test)",
+      "value": "47",
+      "as_of": "2026-12-29",
+      "source": "README 「npm test # vitest 47개」 · 「Vitest **47/47**」 ↔ npm test → Test Files 8 passed · Tests 47 passed (0 failed)",
+      "stale": [
+        "42/42",
+        "42개",
+        "42 tests",
+        "46 tests",
+        "48 tests"
+      ],
+      "severity": "fail",
+      "why": "시험을 더하거나 빼면서 README 의 vitest 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import pathlib;print(sum(1 for p in pathlib.Path('src').rglob('*.test.ts') for l in p.read_text(encoding='utf-8').splitlines() if l.strip().startswith('it(')))\""
+      }
+    },
+    {
+      "id": "series-count",
+      "project": "dramafast",
+      "label": "카탈로그 시리즈 수 (src/lib/catalog.ts — `const <name>: Series = {`)",
+      "value": "8",
+      "as_of": "2026-12-29",
+      "source": "README 「시드(8시리즈 25화)」 ↔ src/lib/catalog.ts 의 Series 상수 8개 (firedToday·secretLedger·nurseDirector·shiningRecord·firstSnow·oneMoreBowl·halmeoni·blank)",
+      "stale": [
+        "6시리즈",
+        "7시리즈",
+        "9시리즈"
+      ],
+      "severity": "fail",
+      "why": "시리즈를 더하거나 빼면서 README 의 시리즈 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import pathlib;t=pathlib.Path('src/lib/catalog.ts').read_text(encoding='utf-8');print(sum(1 for l in t.splitlines() if l.startswith('const ') and ': Series = {' in l))\""
+      }
+    },
+    {
+      "id": "episodes-count",
+      "project": "dramafast",
+      "label": "카탈로그 전체 회차 수 (totalEpisodes 합)",
+      "value": "25",
+      "as_of": "2026-12-29",
+      "source": "README 「시드(8시리즈 25화)」 ↔ src/lib/catalog.ts totalEpisodes 합 = 6+6+4+5+1+1+1+1 = 25",
+      "stale": [
+        "13화",
+        "24화",
+        "26화"
+      ],
+      "severity": "fail",
+      "why": "회차를 더하거나 빼면서 README 의 회차 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import pathlib;print(sum(int(l.split(':')[1].strip().rstrip(',')) for l in pathlib.Path('src/lib/catalog.ts').read_text(encoding='utf-8').splitlines() if l.strip().startswith('totalEpisodes:') and l.split(':')[1].strip().rstrip(',').isdigit()))\""
+      }
+    },
+    {
+      "id": "migrations",
+      "project": "dramafast",
+      "label": "Supabase 마이그레이션 수 (supabase/migrations/*.sql)",
+      "value": "5",
+      "as_of": "2026-12-29",
+      "source": "README 「supabase/migrations/0001_drama_init.sql ~ 0005_nurse_director_finale.sql (5개)」 ↔ 0001_drama_init · 0002_fired_today · 0003_expansion · 0004_nurse_director · 0005_nurse_director_finale = 5개",
+      "stale": [
+        "0001~0004",
+        "0001–0004",
+        "4 migrations"
+      ],
+      "severity": "fail",
+      "why": "마이그레이션을 더하거나 빼면서 README 의 범위·수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "file_count",
+        "path": "supabase/migrations/*.sql"
+      }
+    },
+    {
+      "id": "products",
+      "project": "dramafast",
+      "label": "Polar 상품 수 (src/lib/plans.ts PRODUCT_KINDS)",
+      "value": "7",
+      "as_of": "2026-12-29",
+      "source": "README 「상품 7종(코인 팩 2 · VIP 4 · 본작 전편 패스 1)」 ↔ PRODUCT_KINDS = coins_1099 · coins_1299 · vip_1w · vip_2w · vip_1m · vip_1y · series_pass = 7",
+      "stale": [
+        "상품 6종",
+        "상품 8종",
+        "상품 5종"
+      ],
+      "severity": "fail",
+      "why": "상품을 더하거나 빼면서 README 의 상품 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "regex_count",
+        "path": "src/lib/plans.ts",
+        "pattern": "(?m)^  \"(?:coins_|vip_|series_pass)"
+      }
+    },
+    {
+      "id": "genres",
+      "project": "dramafast",
+      "label": "장르 칩 수 (src/lib/catalog.ts GENRES)",
+      "value": "18",
+      "as_of": "2026-12-29",
+      "source": "README 「전체 시리즈 장르 칩 18종」 ↔ GENRES 배열 원소 18개",
+      "stale": [
+        "장르 칩 17종",
+        "장르 칩 19종"
+      ],
+      "severity": "fail",
+      "why": "장르를 더하거나 빼면서 README 의 장르 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import pathlib;t=pathlib.Path('src/lib/catalog.ts').read_text(encoding='utf-8');b=t.split('export const GENRES = [')[1].split('] as const;')[0];print(sum(1 for l in b.splitlines() if l.strip().startswith(chr(34))))\""
+      }
+    },
+    {
+      "id": "unlock-cost",
+      "project": "dramafast",
+      "label": "회차 잠금 해제 코인 (src/lib/plans.ts DEFAULT_UNLOCK_COST)",
+      "value": "30",
+      "as_of": "2026-12-29",
+      "source": "README 「편당 잠금 해제 | 30코인」 ↔ DEFAULT_UNLOCK_COST = 30 · catalog.ts 의 모든 unlockCost = 30",
+      "stale": [
+        "20코인",
+        "40코인",
+        "50코인"
+      ],
+      "severity": "fail",
+      "why": "잠금 해제 단가를 바꾸면서 README 의 코인 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import pathlib;print(pathlib.Path('src/lib/plans.ts').read_text(encoding='utf-8').split('DEFAULT_UNLOCK_COST = ')[1].split(';')[0])\""
+      }
+    },
+    {
+      "id": "attendance-bonus",
+      "project": "dramafast",
+      "label": "출석 체크 보너스 코인 (src/lib/plans.ts ATTENDANCE_BONUS)",
+      "value": "5",
+      "as_of": "2026-12-29",
+      "source": "README 「출석 체크 +5 보너스 코인」 ↔ ATTENDANCE_BONUS = 5",
+      "stale": [
+        "+3 보너스",
+        "+10 보너스"
+      ],
+      "severity": "fail",
+      "why": "출석 보너스를 바꾸면서 README 의 숫자를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import pathlib;print(pathlib.Path('src/lib/plans.ts').read_text(encoding='utf-8').split('ATTENDANCE_BONUS = ')[1].split(';')[0])\""
+      }
+    }
+  ]
+}

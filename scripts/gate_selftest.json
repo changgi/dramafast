@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — dramafast(Next.js 16 + Supabase + Polar 세로형 숏드라마 플랫폼). '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리, node 22+ 와 npm 이 PATH 에 있고 npm ci 로 설치된 node_modules 가 있어야 한다). 게이트는 npm test(vitest run) — 8개 시험 파일 47검사. 실측(2026-12-29): Test Files 8 passed · Tests 47 passed · 0 failed.",
+  "root": "..",
+  "timeout": 180,
+  "cases": [
+    {
+      "id": "clean-vitest",
+      "why": "망가뜨리지 않은 상태에서 vitest 시험 8파일 47개가 모두 통과해 초록인가",
+      "requires": [
+        "command:npm",
+        "file:node_modules/vitest/vitest.mjs"
+      ],
+      "mutations": [],
+      "gate": "npm test",
+      "expect": {
+        "exit": "zero",
+        "output_has": [
+          "47 passed"
+        ]
+      }
+    },
+    {
+      "id": "checkout-url-allowlist-opened",
+      "why": "isAllowedCheckoutUrl 의 polar.sh 호스트 허용 목록을 전부 허용으로 바꾸면(열린 리다이렉트 회귀 · KR-GOV-KISA-5-02-OPEN-REDIRECT) 시험이 0이 아닌 코드로 멈추는가",
+      "requires": [
+        "command:npm",
+        "file:node_modules/vitest/vitest.mjs"
+      ],
+      "mutations": [
+        {
+          "file": "src/lib/checkout-url.ts",
+          "find": "return host === \"polar.sh\" || host.endsWith(\".polar.sh\");",
+          "replace": "return true; // mutation — every host allowed"
+        }
+      ],
+      "gate": "npm test",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "free-episodes-widened",
+      "why": "resolveAccess 의 무료 회차 경계를 한 화 넓히면(4화부터 잠금이어야 할 회차가 게스트에게 무료로 열리는 회귀) 시험이 멈추는가",
+      "requires": [
+        "command:npm",
+        "file:node_modules/vitest/vitest.mjs"
+      ],
+      "mutations": [
+        {
+          "file": "src/lib/server/access.ts",
+          "find": "if (episodeNumber >= 1 && episodeNumber <= freeEpisodes) return \"free\";",
+          "replace": "if (episodeNumber >= 1 && episodeNumber <= freeEpisodes + 1) return \"free\";"
+        }
+      ],
+      "gate": "npm test",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "webhook-replay-window-removed",
+      "why": "polar.ts 웹훅 서명 검증에서 타임스탬프 재전송 창(5분)을 빼면(오래된 웹훅을 다시 재생해도 통과하는 회귀 · CWE-294) 시험이 멈추는가",
+      "requires": [
+        "command:npm",
+        "file:node_modules/vitest/vitest.mjs"
+      ],
+      "mutations": [
+        {
+          "file": "src/lib/server/polar.ts",
+          "find": "if (Math.abs(nowSeconds - timestamp) > toleranceSeconds) return false;",
+          "replace": "// replay window removed (mutation)"
+        }
+      ],
+      "gate": "npm test",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "series-pass-price-changed",
+      "why": "전편 패스 판매가(₩9,900 / $6.99)를 ₩8,900 으로 바꾸면(실제 청구 금액이 달라지는 회귀) 시험이 멈추는가",
+      "requires": [
+        "command:npm",
+        "file:node_modules/vitest/vitest.mjs"
+      ],
+      "mutations": [
+        {
+          "file": "src/lib/plans.ts",
+          "find": "  originalKrw: 34900,\n  priceKrw: 9900,\n  priceUsd: 6.99,",
+          "replace": "  originalKrw: 34900,\n  priceKrw: 8900,\n  priceUsd: 5.99,"
+        }
+      ],
+      "gate": "npm test",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}
