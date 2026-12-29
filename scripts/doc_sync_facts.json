@@ -18,15 +18,20 @@
       "id": "vitest-tests",
       "project": "dramafast",
       "label": "Vitest 시험 수 (src/**/*.test.ts — npm test)",
-      "value": "47",
+      "value": "61",
       "as_of": "2026-12-29",
-      "source": "README 「npm test # vitest 47개」 · 「Vitest **47/47**」 ↔ npm test → Test Files 8 passed · Tests 47 passed (0 failed)",
+      "source": "README 「npm test # vitest 61개」 · 「Vitest **61/61**」 ↔ npm test → Test Files 9 passed · Tests 61 passed (0 failed)",
       "stale": [
         "42/42",
         "42개",
         "42 tests",
         "46 tests",
-        "48 tests"
+        "48 tests",
+        "47개",
+        "47 tests",
+        "47/47",
+        "47검사",
+        "**47**"
       ],
       "severity": "fail",
       "why": "시험을 더하거나 빼면서 README 의 vitest 수를 안 고치면 어긋난다.",

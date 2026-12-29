@@ -74,7 +74,7 @@ FoxDramas(`https://kr.foxdramas.com`)의 실측 UI/UX·수익화 구조를 그�
 npm install
 cp .env.example .env.local   # Supabase · Polar 값 채우기
 npm run dev                  # http://localhost:3000
-npm test                     # vitest 47개
+npm test                     # vitest 61개
 npm run typecheck
 npm run lint
 npm run build
@@ -125,14 +125,23 @@ RPC(모두 `service_role`에만 execute): `drama_unlock_episode`, `drama_grant_c
 
 ## 검증
 
-- `npm test` — Vitest **47/47** (카탈로그 불변식·자막 파서·플랜 금액·접근 판정·웹훅 서명·지급 핸들러)
+- `npm test` — Vitest **61/61** (카탈로그 불변식·자막 파서·플랜 금액·접근 판정·웹훅 서명·지급 핸들러)
 - `npm run typecheck` · `npm run lint` · `npm run build` 통과
 - DB 롤백 스모크: 트리거 지갑 생성 → 코인 지급/멱등 → 4화 30코인 차감(보너스 우선) → 중복 `already` → VIP 7일 →
   5화 VIP 해제 → 전편 패스 → 출석/중복 차단 → 자동 해제 토글 (전부 롤백, 잔여 데이터 0)
+
+## 🛡️ 보안 방어 계층 (Firewall Map+ v5.0.0)
+
+[Firewall Map+](https://changgi.github.io/opnsense-firewall-map-plus/) 전 조직 보안 관제와 짝을 이루는 애플리케이션 방어선입니다. `src/proxy.ts`(Next.js 16 proxy)와 `next.config.ts` 가 `src/lib/security/defense.ts` 를 함께 씁니다.
+
+- **보안 헤더 8종** — `Strict-Transport-Security`(max-age=63072000; includeSubDomains; preload) · `Content-Security-Policy`(frame-ancestors 'none') · `X-Frame-Options: DENY` · `X-Content-Type-Options: nosniff` · `Referrer-Policy` · `Permissions-Policy` · `Cross-Origin-Opener-Policy` · `X-DNS-Prefetch-Control`, `poweredByHeader: false`
+- **스캐너·공격 차단 8규칙(FMD-01~FMD-08)** — `/.env`·`/.git`·`/wp-login.php`·`*.php`·경로 순회·SQLi/XSS 프로브·민감 백업 파일·스캐너 User-Agent → `403` JSON, 같은 출처가 60초에 30회를 넘으면 `429` + `Retry-After`
+- **상태 엔드포인트** — `GET /api/security/status` (적용 헤더·규칙·차단 집계, 비밀값 없음)
+- **회귀 시험** — `src/lib/security/defense.test.ts` (14검사)
 
 ## 게이트 (자기시험 · 문서 수치)
 
 `.github/workflows/ci.yml` — push·PR `main` 마다 lint·typecheck·test·build 뒤 두 게이트 단계를 돌립니다(Node 22 · Python 3.12).
 
-- 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 코드에 결함을 넣어 `npm test`(vitest 8파일 47검사)가 실제로 0이 아닌 코드로 멈추는지 5케이스(깨끗한 상태 + Polar 체크아웃 URL 허용 목록 제거 · 무료 회차 경계 확대 · Polar 웹훅 재전송 창 제거 · 전편 패스 가격 변경)
-- 문서–코드 수치 동기화 — `python3 scripts/verify_doc_sync.py --gate`: README.md 의 수치를 저장소 실물과 대조 — Vitest **47**검사 · 카탈로그 **8**시리즈 **25**화 · Supabase 마이그레이션 **5**개 · Polar 상품 **7**종 · 장르 **18**종 · 잠금 해제 **30**코인 · 출석 보너스 **5**코인
+- 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 코드에 결함을 넣어 `npm test`(vitest 9파일 61검사)가 실제로 0이 아닌 코드로 멈추는지 5케이스(깨끗한 상태 + Polar 체크아웃 URL 허용 목록 제거 · 무료 회차 경계 확대 · Polar 웹훅 재전송 창 제거 · 전편 패스 가격 변경)
+- 문서–코드 수치 동기화 — `python3 scripts/verify_doc_sync.py --gate`: README.md 의 수치를 저장소 실물과 대조 — Vitest **61**검사 · 카탈로그 **8**시리즈 **25**화 · Supabase 마이그레이션 **5**개 · Polar 상품 **7**종 · 장르 **18**종 · 잠금 해제 **30**코인 · 출석 보너스 **5**코인

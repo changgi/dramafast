@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "_note": "게이트 결함 주입 자기시험 스펙 — dramafast(Next.js 16 + Supabase + Polar 세로형 숏드라마 플랫폼). '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리, node 22+ 와 npm 이 PATH 에 있고 npm ci 로 설치된 node_modules 가 있어야 한다). 게이트는 npm test(vitest run) — 8개 시험 파일 47검사. 실측(2026-12-29): Test Files 8 passed · Tests 47 passed · 0 failed.",
+  "_note": "게이트 결함 주입 자기시험 스펙 — dramafast(Next.js 16 + Supabase + Polar 세로형 숏드라마 플랫폼). '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리, node 22+ 와 npm 이 PATH 에 있고 npm ci 로 설치된 node_modules 가 있어야 한다). 게이트는 npm test(vitest run) — 9개 시험 파일 61검사. 실측(2026-12-29): Test Files 9 passed · Tests 61 passed · 0 failed.",
   "root": "..",
   "timeout": 180,
   "cases": [
@@ -16,7 +16,7 @@
       "expect": {
         "exit": "zero",
         "output_has": [
-          "47 passed"
+          "61 passed"
         ]
       }
     },
